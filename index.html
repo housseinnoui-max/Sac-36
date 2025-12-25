@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chik & Sac -  </title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Cairo&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif}
+body{background:#f6f0f2;color:#333;scroll-behavior:smooth}
+
+/* Header */
+header{background:linear-gradient(90deg,#7a2c4a,#d36c9b);padding:15px 20px;color:#fff;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:1000;box-shadow:0 3px 10px rgba(0,0,0,.1)}
+header .logo-container{display:flex;align-items:center;gap:10px}
+header .logo-container img{width:60px;height:60px;border-radius:10px;object-fit:cover}
+header .logo-container h1{font-family:'Dancing Script', cursive;font-size:28px;color:#fff;text-shadow:1px 1px 3px rgba(0,0,0,.3)}
+header .social-icons a{color:#fff;margin-left:10px;font-size:20px;transition:.3s}
+header .social-icons a:hover{color:#ffd6eb}
+
+/* Slider */
+.slider{width:100%;height:250px;position:relative;overflow:hidden;margin:15px auto;border-radius:15px;box-shadow:0 5px 15px rgba(0,0,0,.1)}
+.slide{position:absolute;width:100%;height:100%;opacity:0;transition:opacity 1s}
+.slide.active{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;border-radius:15px}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.5);color:#fff;border:none;width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:22px;z-index:10;display:flex;align-items:center;justify-content:center}
+.arrow.left{right:10px}
+.arrow.right{left:10px}
+.dots{position:absolute;bottom:10px;width:100%;text-align:center}
+.dot{display:inline-block;width:10px;height:10px;margin:3px;background:#ccc;border-radius:50%;cursor:pointer}
+.dot.active{background:#d36c9b}
+
+/* Products */
+.products-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin:15px}
+.card{background:#fff;padding:10px;border-radius:12px;text-align:center;cursor:pointer;box-shadow:0 5px 12px rgba(0,0,0,.1);transition:.3s;position:relative;}
+.card img{width:100%;height:150px;object-fit:cover;border-radius:10px}
+.card h3{margin:8px 0;font-size:16px;color:#7a2c4a}
+.card p{margin-bottom:8px;font-weight:bold;color:#d36c9b}
+.card:hover{transform:scale(1.05);box-shadow:0 0 15px rgba(211,108,155,.7)}
+.selected-product{border:3px solid #d36c9b;box-shadow:0 0 12px rgba(211,108,155,.7)}
+.buy-btn{margin-top:8px;background:#7a2c4a;color:#fff;padding:8px 12px;border:none;border-radius:8px;cursor:pointer;transition:.3s}
+.buy-btn:hover{background:#d36c9b}
+
+/* Form */
+form{background:#fff;margin:15px;padding:20px;border-radius:15px;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 20px rgba(0,0,0,0.1)}
+input,select,textarea{padding:10px;border-radius:8px;border:1px solid #ccc;font-size:15px;color:#333}
+textarea{min-height:70px;resize:none}
+button{background:#d36c9b;color:#fff;padding:12px;border:none;border-radius:10px;font-size:16px;cursor:pointer;transition:.3s}
+button:hover{background:#b65582}
+button:disabled{background:#ccc;cursor:not-allowed}
+
+/* Summary */
+.price-box{background:#fff;margin:15px;padding:15px;border-radius:12px;border:2px solid #d36c9b;font-size:16px;color:#333}
+
+/* Notice */
+.notice{background:#fff;margin:15px;padding:15px;border-radius:12px;border:2px solid #d36c9b;text-align:center;font-size:18px;font-weight:bold;color:#7a2c4a}
+
+/* Instruction above products */
+.product-instruction{text-align:center;margin:10px 0;font-size:18px;font-weight:bold;color:#7a2c4a}
+.product-instruction span{background:#d36c9b;color:#fff;padding:2px 6px;border-radius:5px}
+
+/* Responsive */
+@media(max-width:600px){header .logo-container h1{font-size:22px}.slider{height:180px}.card img{height:130px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-container">
+    <img src="chik_sac.jpg" alt="Chik & Sac Logo">
+    <h1>Chik & Sac</h1>
+  </div>
+  <div class="social-icons">
+    <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+    <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="#" target="_blank"><i class="fab fa-whatsapp"></i></a>
+  </div>
+</header>
+
+<!-- SLIDER -->
+<div class="slider">
+  <button class="arrow left"><i class="fas fa-chevron-left"></i></button>
+  <button class="arrow right"><i class="fas fa-chevron-right"></i></button>
+
+  <div class="slide active"><img src="slide1.jpg" alt="sac celine"></div>
+  <div class="slide"><img src="slide2.jpg" alt="sac dior"></div>
+  <div class="slide"><img src="slide3.jpg" alt="sac prada"></div>
+  <div class="slide"><img src="slide4.jpg" alt="sac dior"></div>
+  <div class="slide"><img src="slide5.jpg" alt="sac prada"></div>
+  <div class="slide"><img src="slide6.jpg" alt="sac basic"></div>
+  <div class="slide"><img src="slide7.jpg" alt="sac chole"></div>
+  <div class="slide"><img src="slide8.jpg" alt="sac dior"></div>
+  <div class="slide"><img src="slide9.jpg" alt="sac dior"></div>
+  <div class="slide"><img src="slide10.jpg" alt="sac prada"></div>
+
+  <div class="dots"></div>
+</div>
+
+<p class="product-instruction">
+  <span> </span>      
+</p>
+
+<!-- PRODUCTS -->
+<div class="products-container">
+  <div class="card"><img src="slide1.jpg"><h3>sac celine</h3><p>3000 </p><button class="buy-btn" onclick="selectProductCard(event,this,'sac celine',3000)"> </button></div>
+  <div class="card"><img src="slide4.jpg"><h3>sac dior</h3><p>2700 </p><button class="buy-btn" onclick="selectProductCard(event,this,'sac dior',2700)"> </button></div>
+  <div class="card"><img src="slide3.jpg"><h3>sac prada</h3><p>3000 </p><button class="buy-btn" onclick="selectProductCard(event,this,'sac prada',3000)"> </button></div>
+  <div class="card"><img src="slide6.jpg"><h3>sac basic</h3><p>2500 </p><button class="buy-btn" onclick="selectProductCard(event,this,'sac basic',2500)"> </button></div>
+  <div class="card"><img src="slide7.jpg"><h3>sac chole</h3><p>2800 </p><button class="buy-btn" onclick="selectProductCard(event,this,'sac chole',2800)"> </button></div>
+  <div class="card"><img src="slide8.jpg"><h3>sac dior</h3><p>2800 </p><button class="buy-btn" onclick="selectProductCard(event,this,'sac dior',2800)"> </button></div>
+  <div class="card"><img src="slide9.jpg"><h3>sac dior</h3><p>2800 </p><button class="buy-btn" onclick="selectProductCard(event,this,'sac dior',2800)"> </button></div>
+  <div class="card"><img src="slide10.jpg"><h3>sac prada</h3><p>2700 </p><button class="buy-btn" onclick="selectProductCard(event,this,'sac prada',2700)"> </button></div>
+</div>
+
+<!-- FORM -->
+<form action="https://formspree.io/f/xeejwnva" method="POST">
+<input type="hidden" name="product" id="productField">
+<input type="hidden" name="total_price" id="totalField">
+
+<label> </label><input type="text" name="name" required>
+<label> </label><input type="tel" name="phone" required>
+<label></label>
+<select id="state" onchange="updateTotal()" required>
+  <option value="0"> </option>
+  <option value="500"></option>
+  <option value="600"></option>
+  <option value="700"></option>
+  <option value="800"></option>
+</select>
+
+<label></label>
+<select id="delivery" onchange="updateTotal()" required>
+  <option value="0"> - 0 </option>
+  <option value="600"> +600 </option>
+</select>
+
+<label></label><input type="number" id="quantity" value="1" min="1" onchange="updateTotal()">
+
+<label>    ( )</label>
+<select id="extraProduct" onchange="toggleExtraOptions()">
+  <option value="">--    --</option>
+  <option value=""></option>
+  <option value=""></option>
+  <option value=""></option>
+  <option value=""></option>
+</select>
+
+<select id="jewelryBrand" style="display:none;margin-top:5px;">
+  <option value="">--   --</option>
+  <option value="Prada">Prada</option>
+  <option value="Dior">Dior</option>
+  <option value="Chole">Chole</option>
+  <option value="LouisVuitton">Louis Vuitton</option>
+</select>
+
+<label> :</label>
+<input type="text" id="extraText" placeholder="   ">
+
+<label> :</label>
+<textarea name="notes"></textarea>
+
+<div class="notice">       </div>
+
+<button id="submitBtn" disabled> </button>
+</form>
+
+<div class="price-box">
+<p>: <span id="pName">-</span></p>
+<p> : <span id="pPrice">0</span></p>
+<p> : <span id="dPrice">0</span></p>
+<p><b>: <span id="total">0</span></b></p>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  // SLIDER
+  let slides=document.querySelectorAll('.slide');
+  let dotsContainer=document.querySelector('.dots');
+  let current=0;
+  slides.forEach((slide,i)=>{
+    let dot=document.createElement('span');
+    dot.className='dot'+(i==0?' active':'');
+    dot.addEventListener('click',()=>showSlide(i));
+    dotsContainer.appendChild(dot);
+  });
+  let dots=document.querySelectorAll('.dot');
+
+  function showSlide(i){
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current=i;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+  }
+  function nextSlide(){ showSlide((current+1)%slides.length); }
+  function prevSlide(){ showSlide((current-1+slides.length)%slides.length); }
+
+  document.querySelector('.arrow.right').addEventListener('click', nextSlide);
+  document.querySelector('.arrow.left').addEventListener('click', prevSlide);
+  setInterval(nextSlide,4000);
+
+  // Product selection
+  let productPrice=0,productName='';
+  window.selectProductCard=function(event,btn,name,price){
+    if(event) event.stopPropagation();
+    productName=name;
+    productPrice=price;
+    document.querySelectorAll('.card').forEach(c=>c.classList.remove('selected-product'));
+    btn.closest('.card').classList.add('selected-product');
+    document.getElementById('pName').textContent=name;
+    document.getElementById('pPrice').textContent=price;
+    document.getElementById('submitBtn').disabled=false;
+    updateTotal();
+  }
+
+  // Update total
+  window.updateTotal=function(){
+    let state=parseInt(document.getElementById('state').value||0);
+    let delivery=parseInt(document.getElementById('delivery').value||0);
+    let quantity=parseInt(document.getElementById('quantity').value||1);
+
+    let total = (productPrice*quantity)+state+delivery;
+    document.getElementById('dPrice').textContent=state+delivery;
+    document.getElementById('total').textContent=total;
+
+    let extraSelect = document.getElementById('extraProduct');
+    let extraText = document.getElementById('extraText').value;
+    let extraName = extraSelect.value || '';
+    if(extraName === ''){
+      let brand = document.getElementById('jewelryBrand').value;
+      if(brand) extraName += ' ('+brand+')';
+    }
+    if(extraText) extraName += extraText ? ' - '+extraText : '';
+
+    document.getElementById('productField').value = productName + (extraName ? ' + '+extraName : '');
+    document.getElementById('totalField').value = total;
+  }
+
+  // Toggle jewelry brand
+  window.toggleExtraOptions=function(){
+    let extraProduct = document.getElementById('extraProduct').value;
+    let brandSelect = document.getElementById('jewelryBrand');
+    if(extraProduct === ''){
+      brandSelect.style.display = 'block';
+    } else {
+      brandSelect.style.display = 'none';
+      brandSelect.value = '';
+    }
+    updateTotal();
+  }
+
+  document.getElementById('extraText').addEventListener('input', updateTotal);
+});
+</script>
+</body>
+</html>
